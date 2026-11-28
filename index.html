@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محسن عظیمی</title>
+<meta name="description" content="Mohsen Azimi — Django & LLM Engineer. Production back-ends, analytical dashboards, RAG and applied AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f2f0eb; --paper:#faf9f6; --ink:#111214; --ink-2:#2a2b2e; --muted:#6d6b66;
+    --line:#d8d4cb; --accent:#c2412d;
+    --sans:"Inter Tight","Vazirmatn",system-ui,sans-serif;
+    --serif:"Instrument Serif","Vazirmatn",Georgia,serif;
+    --mono:"JetBrains Mono","Vazirmatn",ui-monospace,monospace;
+    --gut:clamp(16px,4vw,56px);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0d0e10; --paper:#151619; --ink:#ecebe6; --ink-2:#c9c7c1; --muted:#8e8c86;
+      --line:#2a2c30; --accent:#e5573f;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0d0e10; --paper:#151619; --ink:#ecebe6; --ink-2:#c9c7c1; --muted:#8e8c86;
+    --line:#2a2c30; --accent:#e5573f;
+  }
+  html[lang="fa"]{--sans:"Vazirmatn",system-ui,sans-serif;--serif:"Vazirmatn",serif}
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.7;overflow-x:hidden;transition:background .4s,color .4s;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  button{font:inherit;color:inherit}
+  ::selection{background:var(--accent);color:#fff}
+  .wrap{width:100%;max-width:1320px;margin-inline:auto;padding-inline:var(--gut)}
+  .mono{font-family:var(--mono);font-size:.74rem;letter-spacing:.04em;text-transform:uppercase}
+  .ltr{direction:ltr;unicode-bidi:isolate}
+
+  /* ---------- top bar ---------- */
+  .bar{position:fixed;inset:0 0 auto;z-index:40;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+  .bar.scrolled{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-color:var(--line)}
+  .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .mark{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
+  .mark i{width:26px;height:26px;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-style:normal;font-family:var(--mono);font-size:.7rem}
+  .nav{display:flex;gap:22px;list-style:none}
+  .nav a{color:var(--muted);font-size:.88rem;transition:color .2s}
+  .nav a:hover,.nav a.on{color:var(--ink)}
+  .tools{display:flex;gap:8px}
+  .tbtn{height:34px;min-width:34px;padding:0 10px;border:1px solid var(--line);background:transparent;font-family:var(--mono);font-size:.72rem;cursor:pointer;transition:.2s}
+  .tbtn:hover{border-color:var(--ink)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:100px 0 40px;overflow:hidden;border-bottom:1px solid var(--line)}
+  #field{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+  .hero .wrap{position:relative;z-index:1}
+  .hero-top{display:flex;justify-content:space-between;gap:20px;color:var(--muted);padding-bottom:36px}
+  .status{display:inline-flex;align-items:center;gap:8px}
+  .status::before{content:"";width:7px;height:7px;border-radius:50%;background:#2fa36b;box-shadow:0 0 0 4px color-mix(in srgb,#2fa36b 25%,transparent);animation:pulse 2.4s infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 8px transparent}}
+  .hero-grid{display:grid;grid-template-columns:1fr auto;gap:clamp(24px,4vw,64px);align-items:end}
+  .name{font-weight:600;font-size:clamp(3.2rem,10.5vw,10rem);line-height:.9;letter-spacing:-.045em}
+  html[lang="fa"] .name{font-weight:900;letter-spacing:-.01em;line-height:1.05}
+  .name em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em}
+  html[lang="fa"] .name em{font-style:normal;font-weight:300;color:var(--muted)}
+  .role{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-top:22px;font-size:clamp(1.05rem,1.8vw,1.35rem)}
+  .role b{font-weight:500}
+  .role span{color:var(--muted)}
+  .role .typed{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:1.15em}
+  html[lang="fa"] .role .typed{font-style:normal;font-size:1em;font-weight:500}
+  .caret{display:inline-block;width:1px;height:1em;background:var(--accent);vertical-align:-2px;margin-inline-start:2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .focus-pill{display:inline-flex;gap:0;margin-top:22px;border:1px solid var(--ink);direction:ltr}
+  .focus-pill span{padding:6px 14px;font-family:var(--mono);font-size:.78rem;letter-spacing:.04em}
+  .focus-pill span:first-child{background:var(--ink);color:var(--bg)}
+  .focus-pill span:last-child{background:var(--accent);color:#fff}
+
+  /* poster portrait */
+  figure.portrait{width:clamp(210px,24vw,330px);position:relative}
+  .poster{position:relative;aspect-ratio:4/5;background:var(--accent);overflow:hidden;isolation:isolate}
+  .poster::before{content:"";position:absolute;inset:0;z-index:0;background:
+      repeating-linear-gradient(0deg,rgba(255,255,255,.09) 0 1px,transparent 1px 28px),
+      repeating-linear-gradient(90deg,rgba(255,255,255,.09) 0 1px,transparent 1px 28px)}
+  .poster .ptype{position:absolute;inset-inline:0;top:-.08em;z-index:1;direction:ltr;text-align:center;font-family:"Inter Tight",sans-serif;font-weight:700;font-size:clamp(7rem,12vw,11rem);line-height:1;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.75)}
+  .poster .sun{position:absolute;z-index:1;width:58%;aspect-ratio:1;border-radius:50%;left:21%;top:20%;background:#f2f0eb;opacity:.95}
+  .poster img{position:absolute;z-index:2;bottom:0;left:50%;width:100%;height:auto;transform:translateX(-50%);filter:grayscale(1) contrast(1.12) brightness(1.15) drop-shadow(0 12px 24px rgba(0,0,0,.35));transition:filter .6s,transform .8s cubic-bezier(.2,.8,.2,1)}
+  .poster:hover img{filter:grayscale(0) contrast(1.05) drop-shadow(0 12px 24px rgba(0,0,0,.35));transform:translateX(-50%) scale(1.03)}
+  .poster::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:multiply;opacity:.16;background:radial-gradient(circle,#000 1px,transparent 1.4px) 0 0/5px 5px}
+  .poster .ptag{position:absolute;z-index:4;bottom:12px;inset-inline-start:12px;background:var(--bg);color:var(--ink);padding:4px 10px;font-family:var(--mono);font-size:.7rem;letter-spacing:.04em;direction:ltr}
+  .poster .pno{position:absolute;z-index:4;top:12px;inset-inline-end:12px;color:#fff;font-family:var(--mono);font-size:.7rem;direction:ltr}
+  .poster-wrap{position:relative;isolation:isolate}
+  .poster .ptag{white-space:nowrap}
+  .portrait-shadow{position:absolute;inset:0;transform:translate(10px,10px);border:1px solid var(--ink);z-index:-1}
+  html[dir="rtl"] .portrait-shadow{transform:translate(-10px,10px)}
+  .portrait figcaption{display:flex;justify-content:space-between;margin-top:14px;color:var(--muted)}
+
+  .hero-meta{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);margin-top:48px}
+  .hero-meta div{padding:14px 0;padding-inline-end:16px}
+  .hero-meta small{display:block;color:var(--muted);margin-bottom:2px}
+  .hero-meta strong{font-weight:500;font-size:.95rem}
+
+  /* ---------- marquee ---------- */
+  .marquee{overflow:hidden;border-bottom:1px solid var(--line);background:var(--ink);color:var(--bg);direction:ltr}
+  .marquee .track{display:flex;width:max-content;animation:run 40s linear infinite}
+  .marquee span{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(1.4rem,2.6vw,2.2rem);padding:14px 28px;white-space:nowrap}
+  .marquee span::after{content:"✦";font-style:normal;font-size:.6em;color:var(--accent);margin-inline-start:56px;vertical-align:middle}
+  @keyframes run{to{transform:translateX(-50%)}}
+
+  /* ---------- sections ---------- */
+  section.s{padding:clamp(72px,11vw,140px) 0;border-bottom:1px solid var(--line)}
+  .s-head{display:grid;grid-template-columns:minmax(160px,1fr) 3fr;gap:24px;margin-bottom:clamp(40px,6vw,72px);align-items:start}
+  .s-head .idx{color:var(--muted);padding-top:12px}
+  .s-head .idx b{color:var(--accent);font-weight:500}
+  .s-head h2{font-weight:500;font-size:clamp(2rem,5vw,4rem);line-height:1.05;letter-spacing:-.035em}
+  html[lang="fa"] .s-head h2{font-weight:800;letter-spacing:0;line-height:1.3}
+  .s-head h2 em{font-family:var(--serif);font-style:italic;font-weight:400}
+  html[lang="fa"] .s-head h2 em{font-style:normal;font-weight:300;color:var(--muted)}
+  .cols{display:grid;grid-template-columns:minmax(160px,1fr) 3fr;gap:24px}
+
+  /* profile */
+  .lede{font-size:clamp(1.25rem,2.3vw,1.85rem);line-height:1.5;letter-spacing:-.015em;font-weight:400;max-width:30em}
+  html[lang="fa"] .lede{line-height:1.9;letter-spacing:0}
+  .lede mark{background:none;color:inherit;background-image:linear-gradient(var(--accent),var(--accent));background-size:100% 2px;background-repeat:no-repeat;background-position:0 92%}
+  .lede .dim{color:var(--muted)}
+  .figures{display:grid;grid-template-columns:repeat(4,1fr);margin-top:64px;border-top:1px solid var(--line)}
+  .fig{padding:22px 0;padding-inline-end:20px;border-inline-end:1px solid var(--line)}
+  .fig:last-child{border:0}
+  .fig + .fig{padding-inline-start:20px}
+  .fig b{display:block;font-weight:300;font-size:clamp(2.4rem,5vw,4rem);line-height:1;letter-spacing:-.04em}
+  .fig b sup{font-size:.4em;color:var(--accent);vertical-align:top;margin-inline-start:2px}
+  .fig span{color:var(--muted);font-size:.9rem}
+
+  /* disciplines */
+  .disc{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .d-card{background:var(--bg);padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:16px;position:relative;transition:background .3s}
+  .d-card:hover{background:var(--paper)}
+  .d-card.main{background:var(--ink);color:var(--bg)}
+  .d-card.main:hover{background:var(--ink-2)}
+  .d-card .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .d-card .no{font-family:var(--mono);font-size:.74rem;opacity:.6}
+  .d-card .flag{font-family:var(--mono);font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;background:var(--accent);color:#fff;padding:3px 9px}
+  .d-card h3{font-weight:500;font-size:clamp(1.5rem,2.6vw,2.2rem);letter-spacing:-.03em;line-height:1.15}
+  html[lang="fa"] .d-card h3{font-weight:800;letter-spacing:0;line-height:1.4}
+  .d-card h3 em{font-family:var(--serif);font-style:italic;font-weight:400}
+  html[lang="fa"] .d-card h3 em{font-style:normal;font-weight:300}
+  .d-card p{opacity:.75;max-width:34em}
+  .d-card ul.dash li{color:inherit;opacity:.9}
+  .d-card .chips{margin-top:auto;padding-top:8px}
+  .d-card.main .chips span{border-color:rgba(255,255,255,.2)}
+  :root[data-theme="dark"] .d-card.main .chips span{border-color:rgba(0,0,0,.2)}
+
+  /* experience */
+  .xp{border-top:1px solid var(--ink)}
+  .xp-row{display:grid;grid-template-columns:minmax(160px,1fr) 1.3fr 1.7fr;gap:24px;padding:32px 0;border-bottom:1px solid var(--line);transition:background .3s}
+  .xp-row:hover{background:var(--paper)}
+  .xp-when{color:var(--muted)}
+  .xp-row h3{font-weight:500;font-size:1.35rem;letter-spacing:-.02em;line-height:1.3}
+  html[lang="fa"] .xp-row h3{font-weight:700;letter-spacing:0}
+  .xp-row .org{color:var(--muted);margin-top:4px}
+  .xp-row .note{display:inline-block;margin-top:12px;border:1px solid var(--line);padding:2px 8px;color:var(--muted)}
+  ul.dash{list-style:none;display:grid;gap:8px}
+  ul.dash li{position:relative;padding-inline-start:22px;color:var(--ink-2)}
+  ul.dash li::before{content:"";position:absolute;inset-inline-start:0;top:.85em;width:12px;height:1px;background:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;align-content:start}
+  .chips span,.chips a{border:1px solid var(--line);padding:3px 10px;font-family:var(--mono);font-size:.72rem;direction:ltr}
+
+  /* portfolio */
+  .filters{display:flex;gap:0;flex-wrap:wrap;margin-bottom:28px;border:1px solid var(--ink);width:max-content;max-width:100%}
+  .filters button{background:none;border:0;padding:9px 18px;cursor:pointer;font-family:var(--mono);font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;transition:.2s}
+  .filters button + button{border-inline-start:1px solid var(--ink)}
+  .filters button.on{background:var(--ink);color:var(--bg)}
+  .works{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(16px,2vw,28px)}
+  .work{grid-column:span 3;cursor:pointer;background:none;border:0;text-align:start;display:flex;flex-direction:column;transition:opacity .4s}
+  .work.w4{grid-column:span 4}.work.w2{grid-column:span 2}
+  .work.hide{display:none}
+  .thumb{position:relative;height:clamp(220px,24vw,320px);background:var(--paper);border:1px solid var(--line);overflow:hidden;transition:border-color .3s}
+  .thumb svg,.case-thumb svg{direction:ltr;unicode-bidi:isolate}
+  .thumb svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+  .work:hover .thumb{border-color:var(--ink)}
+  .work:hover .thumb svg{transform:scale(1.035)}
+  .thumb .view{position:absolute;bottom:14px;inset-inline-end:14px;background:var(--ink);color:var(--bg);padding:6px 12px;font-family:var(--mono);font-size:.7rem;letter-spacing:.04em;transform:translateY(8px);opacity:0;transition:.35s}
+  .work:hover .view,.work:focus-visible .view{transform:none;opacity:1}
+  .w-meta{display:flex;justify-content:space-between;gap:12px;margin-top:14px;color:var(--muted)}
+  .work h3{font-weight:500;font-size:clamp(1.15rem,1.8vw,1.5rem);letter-spacing:-.025em;line-height:1.25;margin-top:4px;transition:color .2s}
+  html[lang="fa"] .work h3{font-weight:700;letter-spacing:0;line-height:1.5}
+  .work:hover h3{color:var(--accent)}
+  /* svg palette (theme-aware) */
+  .b{fill:var(--bg)} .p{fill:var(--paper)} .k{fill:var(--ink)} .m{fill:var(--muted)} .l{fill:var(--line)} .a{fill:var(--accent)}
+  .sa{stroke:var(--accent);fill:none} .sk{stroke:var(--ink);fill:none} .sl{stroke:var(--line);fill:none} .sm{stroke:var(--muted);fill:none}
+  .tx{font-family:"JetBrains Mono",monospace;font-size:9px;fill:var(--muted)}
+  .tk{font-family:"JetBrains Mono",monospace;font-size:9px;fill:var(--ink)}
+
+  /* case dialog */
+  dialog.case{border:0;padding:0;width:min(880px,calc(100% - 32px));max-height:calc(100% - 48px);margin:auto;background:var(--bg);color:var(--ink);border:1px solid var(--ink)}
+  dialog.case::backdrop{background:rgba(10,10,12,.55);backdrop-filter:blur(4px)}
+  .case-thumb{height:clamp(200px,34vw,340px);position:relative;border-bottom:1px solid var(--line);background:var(--paper)}
+  .case-thumb svg{position:absolute;inset:0;width:100%;height:100%}
+  .case-body{padding:clamp(20px,4vw,40px);display:grid;gap:18px}
+  .case-body h3{font-weight:500;font-size:clamp(1.5rem,3vw,2.3rem);letter-spacing:-.03em;line-height:1.15}
+  html[lang="fa"] .case-body h3{font-weight:800;letter-spacing:0;line-height:1.45}
+  .case-body .who{color:var(--muted)}
+  .case-close{position:absolute;top:12px;inset-inline-end:12px;z-index:2;width:38px;height:38px;border:1px solid var(--ink);background:var(--bg);cursor:pointer;font-size:1.1rem}
+  .case-body a.link{color:var(--accent);border-bottom:1px solid currentColor;width:max-content}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+  .sk-col{padding:28px 0;padding-inline-end:24px}
+  .sk-col + .sk-col{padding-inline-start:24px;border-inline-start:1px solid var(--line)}
+  .sk-col h4{color:var(--muted);margin-bottom:18px}
+  .sk-col h4 b{color:var(--accent);font-weight:500}
+  .sk{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+  .sk:last-child{border:0}
+  .lvl{display:flex;gap:3px;direction:ltr;flex-shrink:0}
+  .lvl i{width:12px;height:4px;background:var(--line);transition:background .4s}
+  .lvl i.f{background:var(--ink)}
+  .sk:hover .lvl i.f{background:var(--accent)}
+
+  /* education */
+  .edu{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,5vw,72px)}
+  .edu-card{border-top:1px solid var(--ink);padding-top:24px}
+  .edu-card h3{font-weight:500;font-size:clamp(1.5rem,3vw,2.3rem);letter-spacing:-.03em;line-height:1.15}
+  html[lang="fa"] .edu-card h3{font-weight:800;letter-spacing:0;line-height:1.4}
+  .edu-card .sub{color:var(--muted);margin:10px 0 24px}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:8px 24px;font-size:.95rem}
+  .kv dt{color:var(--muted)}
+  .lang-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+
+  /* contact */
+  .contact{padding:clamp(80px,12vw,160px) 0 0}
+  .contact .big{display:block;font-weight:500;font-size:clamp(1.8rem,6.6vw,6rem);letter-spacing:-.045em;line-height:1;word-break:break-all;transition:color .25s}
+  .contact .big:hover{color:var(--accent)}
+  .contact .big .arr{display:inline-block;transition:transform .3s;font-weight:300}
+  .contact .big:hover .arr{transform:translate(8px,-8px)}
+  .c-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:64px;border-top:1px solid var(--ink)}
+  .c-grid a,.c-grid div{padding:18px 0;padding-inline-end:16px;display:block}
+  .c-grid small{display:block;color:var(--muted)}
+  .c-grid a:hover strong{color:var(--accent)}
+  .dl{display:flex;gap:10px;flex-wrap:wrap;margin-top:40px}
+  .btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border:1px solid var(--ink);font-weight:500;transition:.25s;background:none;cursor:pointer}
+  .btn.solid{background:var(--ink);color:var(--bg)}
+  .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px 0 36px;margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);color:var(--muted)}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){
+    .rv{opacity:1;transform:none;transition:none}
+    .marquee .track{animation:none}
+    html{scroll-behavior:auto}
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1100px){ .nav{display:none} .skills{grid-template-columns:1fr 1fr} .sk-col:nth-child(3){border-inline-start:0;padding-inline-start:0} .sk-col:nth-child(n+3){border-top:1px solid var(--line)} }
+  @media (max-width:980px){
+    .s-head,.cols{grid-template-columns:1fr;gap:8px}
+    .xp-row{grid-template-columns:1fr;gap:10px}
+    .disc{grid-template-columns:1fr}
+    .edu{grid-template-columns:1fr}
+    .work,.work.w4,.work.w2{grid-column:span 3}
+    .hero-meta,.c-grid,.figures{grid-template-columns:1fr 1fr}
+    .fig:nth-child(2){border-inline-end:0}
+    .fig:nth-child(3){padding-inline-start:0}
+    .fig:nth-child(n+3){border-top:1px solid var(--line)}
+  }
+  @media (max-width:640px){
+    .hero-grid{grid-template-columns:1fr}
+    figure.portrait{order:-1;width:min(240px,70vw)}
+    .hero-top .hide-s{display:none}
+    .works{grid-template-columns:1fr}
+    .work,.work.w4,.work.w2{grid-column:auto}
+    .skills{grid-template-columns:1fr}
+    .sk-col,.sk-col + .sk-col{padding-inline:0;border-inline-start:0;border-top:1px solid var(--line)}
+    .sk-col:first-child{border-top:0}
+    .filters button{padding:8px 12px}
+  }
+
+  /* ---------- print ---------- */
+  @media print{
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    :root{--bg:#fff;--paper:#fff;--ink:#000;--ink-2:#222;--muted:#555;--line:#ccc}
+    .bar,#field,.marquee,.dl,.tools,.status,.filters,.thumb .view,dialog{display:none!important}
+    .rv{opacity:1;transform:none}
+    .hero{min-height:0;padding:0 0 20px}
+    .name{font-size:3rem}
+    section.s{padding:28px 0;break-inside:avoid-page}
+    .d-card.main{background:#fff;color:#000;border:1px solid #000}
+    .contact .big{font-size:1.6rem}
+  }
+</style>
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a href="#top" class="mark"><i>MA</i><span data-en="Mohsen Azimi">محسن عظیمی</span></a>
+    <ul class="nav" id="nav">
+      <li><a href="#profile" data-en="Profile">پروفایل</a></li>
+      <li><a href="#services" data-en="Disciplines">حوزه‌ها</a></li>
+      <li><a href="#experience" data-en="Experience">سوابق</a></li>
+      <li><a href="#work" data-en="Portfolio">نمونه‌کارها</a></li>
+      <li><a href="#skills" data-en="Skills">مهارت‌ها</a></li>
+      <li><a href="#education" data-en="Education">تحصیلات</a></li>
+      <li><a href="#contact" data-en="Contact">تماس</a></li>
+    </ul>
+    <div class="tools">
+      <button class="tbtn" id="langBtn" aria-label="Language">EN</button>
+      <button class="tbtn" id="themeBtn" aria-label="Theme">◐</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-top mono">
+      <span class="status" data-en="Open to new roles">آماده‌ی همکاری</span>
+      <span class="hide-s" data-en="Portfolio / CV — Vol. 2026">رزومه / نمونه‌کار — ۲۰۲۶</span>
+      <span data-en="Tehran · 35.69° N">تهران · ۳۵٫۶۹° شمالی</span>
+    </div>
+
+    <div class="hero-grid">
+      <div class="rv">
+        <h1 class="name" data-en="Mohsen<br><em>Azimi.</em>">محسن<br><em>عظیمی</em></h1>
+        <div class="role">
+          <b data-en="Django &amp; LLM Engineer">مهندس نرم‌افزار Django و LLM</b>
+          <span>—</span>
+          <span class="typed"><span id="typed"></span><i class="caret"></i></span>
+        </div>
+        <div class="focus-pill"><span>DJANGO</span><span>× LLM</span></div>
+      </div>
+      <figure class="portrait rv">
+        <div class="poster-wrap"><span class="portrait-shadow" aria-hidden="true"></span>
+        <div class="poster">
+          <span class="ptype">MA</span>
+          <span class="sun"></span>
+          <img src="portrait.webp?v=3" alt="Mohsen Azimi" width="480" height="500">
+          <span class="pno">N°&nbsp;01 / 26</span>
+          <span class="ptag">$ manage.py runserver</span>
+        </div>
+        </div>
+        <figcaption class="mono"><span data-en="Fig. 01 — Portrait">تصویر ۰۱ — پرتره</span><span data-en="Tehran">تهران</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="hero-meta rv">
+      <div><small class="mono" data-en="Main focus">تمرکز اصلی</small><strong>Django · LLM</strong></div>
+      <div><small class="mono" data-en="Builds">می‌سازم</small><strong data-en="Software &amp; analytical dashboards">نرم‌افزار و داشبورد تحلیلی</strong></div>
+      <div><small class="mono" data-en="Also">همچنین</small><strong data-en="RAG · IT &amp; system support">RAG · پشتیبانی سیستم</strong></div>
+      <div><small class="mono" data-en="Based in">محل</small><strong data-en="Tehran, Iran">تهران، ایران</strong></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Django in Production</span><span>Large Language Models</span><span>Analytical Dashboards</span><span>Retrieval-Augmented Generation</span><span>Software Engineering</span><span>System Support</span>
+    <span>Django in Production</span><span>Large Language Models</span><span>Analytical Dashboards</span><span>Retrieval-Augmented Generation</span><span>Software Engineering</span><span>System Support</span>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<section class="s" id="profile">
+  <div class="wrap">
+    <div class="s-head rv">
+      <div class="idx mono"><b>01</b> / <span data-en="Profile">پروفایل</span></div>
+      <h2 data-en="Django on the back-end, <em>language models</em> inside it.">Django در بک‌اند، <em>مدل‌های زبانی</em> در قلبش.</h2>
+    </div>
+    <div class="cols">
+      <div></div>
+      <div>
+        <p class="lede rv" data-en="Software engineer whose main focus is <mark>Django</mark> and <mark>Large Language Models</mark>. I build production software and intelligent analytical dashboards with Django and Dash, and wire LLMs into them — RAG, embeddings, fine-tuned models. <span class='dim'>Behind that sits hands-on experience in software engineering, enterprise IT and system support, and applied AI in healthcare imaging and NLP.</span>">مهندس نرم‌افزار با تمرکز اصلی بر <mark>Django</mark> و <mark>مدل‌های زبانی بزرگ (LLM)</mark>. نرم‌افزارهای عملیاتی و داشبوردهای تحلیلی هوشمند را با Django و Dash می‌سازم و LLMها را درونشان به کار می‌گیرم: RAG، Embedding و مدل‌های فاین‌تیون‌شده. <span class="dim">پشتوانه‌ی این کار، تجربه‌ی عملی در مهندسی نرم‌افزار، زیرساخت و پشتیبانی سیستم‌های سازمانی و هوش مصنوعی کاربردی در تصویربرداری پزشکی و NLP است.</span></p>
+        <div class="figures rv">
+          <div class="fig"><b><span data-n="6">0</span><sup>+</sup></b><span data-en="shipped projects">پروژه‌ی تحویل‌شده</span></div>
+          <div class="fig"><b><span data-n="5">0</span><sup>+</sup></b><span data-en="years in industry">سال تجربه‌ی کاری</span></div>
+          <div class="fig"><b><span data-n="4">0</span></b><span data-en="disciplines">حوزه‌ی تخصصی</span></div>
+          <div class="fig"><b><span data-n="3">0</span></b><span data-en="domains: health, enterprise, education">حوزه‌ی کسب‌وکار: پزشکی، سازمانی، آموزش</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISCIPLINES -->
+<section class="s" id="services">
+  <div class="wrap">
+    <div class="s-head rv">
+      <div class="idx mono"><b>02</b> / <span data-en="Disciplines">حوزه‌های کاری</span></div>
+      <h2 data-en="Four disciplines, <em>one</em> engineer.">چهار حوزه، <em>یک</em> مهندس.</h2>
+    </div>
+    <div class="disc rv">
+      <article class="d-card main">
+        <div class="top"><span class="no">A —</span><span class="flag" data-en="Main focus">تمرکز اصلی</span></div>
+        <h3 data-en="Django software &amp; <em>analytical dashboards</em>">تولید نرم‌افزار و <em>داشبوردهای تحلیلی</em> با Django</h3>
+        <p data-en="From data model to deployed product: production Django back-ends and interactive, real-time analytical dashboards for decision-makers.">از مدل داده تا محصول مستقر: بک‌اندهای عملیاتی Django و داشبوردهای تحلیلی تعاملی و بلادرنگ برای تصمیم‌گیران.</p>
+        <ul class="dash">
+          <li data-en="Production back-ends, admin panels and secure data workflows">بک‌اند Production، پنل مدیریت و فرآیندهای امن داده</li>
+          <li data-en="Modular Django + Dash dashboards with real-time charts">داشبوردهای ماژولار Django + Dash با نمودار بلادرنگ</li>
+          <li data-en="Custom UI/UX with AdminLTE">رابط کاربری سفارشی با AdminLTE</li>
+        </ul>
+        <div class="chips"><span>Django</span><span>Dash</span><span>Plotly</span><span>AdminLTE</span><span>REST</span></div>
+      </article>
+      <article class="d-card main">
+        <div class="top"><span class="no">B —</span><span class="flag" data-en="Main focus">تمرکز اصلی</span></div>
+        <h3 data-en="LLM &amp; <em>applied AI</em>">مدل‌های زبانی و <em>هوش مصنوعی کاربردی</em></h3>
+        <p data-en="Putting language models to work inside real products — grounded in your own data, served from your own back-end.">به‌کارگیری مدل‌های زبانی در محصول واقعی؛ متکی بر داده‌ی خود سازمان و سرو‌شده از بک‌اند خودش.</p>
+        <ul class="dash">
+          <li data-en="RAG pipelines and embedding-based semantic search">پایپ‌لاین RAG و جست‌وجوی معنایی مبتنی بر Embedding</li>
+          <li data-en="Fine-tuning &amp; prompt engineering on domain data">فاین‌تیون و Prompt Engineering روی داده‌ی تخصصی</li>
+          <li data-en="BERT sentiment analysis, NLP and computer vision">تحلیل احساسات با BERT، NLP و بینایی ماشین</li>
+        </ul>
+        <div class="chips"><span>LLM</span><span>RAG</span><span>Embeddings</span><span>GPT API</span><span>BERT</span></div>
+      </article>
+      <article class="d-card">
+        <div class="top"><span class="no">C —</span></div>
+        <h3 data-en="Software <em>engineering</em>">مهندسی <em>نرم‌افزار</em></h3>
+        <p data-en="The full lifecycle, not just the code: requirements, architecture, implementation, version control and delivery.">کل چرخه‌ی عمر، نه فقط کدنویسی: تحلیل نیاز، معماری، پیاده‌سازی، کنترل نسخه و تحویل.</p>
+        <ul class="dash">
+          <li data-en="Scalable back-end architecture and clean data models">معماری بک‌اند مقیاس‌پذیر و مدل داده‌ی تمیز</li>
+          <li data-en="Desktop applications in C# WinForms">نرم‌افزار دسکتاپ با C# WinForms</li>
+          <li data-en="Web front-end, Git workflows and documentation">فرانت‌اند وب، گردش کار Git و مستندسازی</li>
+        </ul>
+        <div class="chips"><span>Python</span><span>C#</span><span>Git</span><span>HTML/CSS/JS</span></div>
+      </article>
+      <article class="d-card">
+        <div class="top"><span class="no">D —</span></div>
+        <h3 data-en="IT &amp; <em>system support</em>">پشتیبانی <em>سیستم و فناوری اطلاعات</em></h3>
+        <p data-en="Two years keeping enterprise systems running: networks built, machines tuned, problems traced to the root.">دو سال نگه‌داشتن سیستم‌های سازمانی در حال کار: ساخت شبکه، بهینه‌سازی سیستم‌ها و ریشه‌یابی مشکلات.</p>
+        <ul class="dash">
+          <li data-en="Enterprise network infrastructure for new facilities">زیرساخت شبکه‌ی سازمانی برای ساختمان‌های جدید</li>
+          <li data-en="Hardware &amp; software optimisation">بهینه‌سازی سخت‌افزار و نرم‌افزار</li>
+          <li data-en="Advanced troubleshooting across multi-layer environments">عیب‌یابی پیشرفته در محیط‌های چندلایه</li>
+        </ul>
+        <div class="chips"><span>Networking</span><span>Windows</span><span>Hardware</span><span>Helpdesk</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="s" id="experience">
+  <div class="wrap">
+    <div class="s-head rv">
+      <div class="idx mono"><b>03</b> / <span data-en="Experience">سوابق شغلی</span></div>
+      <h2 data-en="Where I've <em>shipped</em>.">جایی که <em>ساختم</em> و تحویل دادم.</h2>
+    </div>
+    <div class="xp">
+      <article class="xp-row rv">
+        <div class="xp-when mono"><span data-en="Jun 2025 — Apr 2026">خرداد ۱۴۰۴ — فروردین ۱۴۰۵</span></div>
+        <div>
+          <h3 data-en="Django Developer &amp; AI Engineer">کارشناس نرم‌افزار Django و هوش مصنوعی</h3>
+          <div class="org" data-en="Research &amp; Development — NAJI · Tehran">پژوهش و توسعه ناجی · تهران</div>
+          <span class="note mono" data-en="Software · Data · LLM">نرم‌افزار · داده · LLM</span>
+        </div>
+        <ul class="dash">
+          <li data-en="Built modular analytical dashboards and back-end services with Django and Dash.">ساخت داشبوردهای تحلیلی ماژولار و سرویس‌های بک‌اند با Django و Dash.</li>
+          <li data-en="Architected and deployed machine-learning models into production.">معماری و استقرار مدل‌های یادگیری ماشین در محیط عملیاتی (Production).</li>
+          <li data-en="Fine-tuned LLM services on domain data via API-based models (e.g. GPT-3.5).">فاین‌تیون سرویس‌های LLM روی داده‌های سفارشی با مدل‌های مبتنی بر API (مانند GPT-3.5).</li>
+          <li data-en="Implemented RAG and embedding-based retrieval for semantic search.">پیاده‌سازی RAG و بازیابی مبتنی بر Embedding برای جست‌وجوی معنایی.</li>
+          <li data-en="Customised UI/UX with AdminLTE; optimised real-time visualisation pipelines.">سفارشی‌سازی رابط کاربری با AdminLTE و بهینه‌سازی مصورسازی بلادرنگ.</li>
+        </ul>
+      </article>
+      <article class="xp-row rv">
+        <div class="xp-when mono"><span data-en="Dec 2021 — Dec 2023">دسامبر ۲۰۲۱ — دسامبر ۲۰۲۳</span></div>
+        <div>
+          <h3 data-en="IT Support &amp; Systems Engineer">کارشناس پشتیبانی فناوری اطلاعات و سیستم</h3>
+          <div class="org" data-en="AJA Headquarters · Tehran">ستاد آجا · تهران</div>
+          <span class="note mono" data-en="Military service — IT specialist">امریه‌ی سربازی — تخصص IT</span>
+        </div>
+        <ul class="dash">
+          <li data-en="Designed and implemented enterprise network infrastructure for new facilities.">طراحی و پیاده‌سازی زیرساخت شبکه‌ی سازمانی برای ساختمان‌ها و واحدهای جدید.</li>
+          <li data-en="Led hardware/software optimisation to raise operational efficiency.">بهینه‌سازی سیستم‌های سخت‌افزاری و نرم‌افزاری با هدف افزایش بهره‌وری.</li>
+          <li data-en="Developed an internal personnel-data application in C# WinForms.">توسعه‌ی نرم‌افزار داخلی مدیریت داده‌ی پرسنل با C# WinForms.</li>
+          <li data-en="Provided advanced troubleshooting and user support across multi-layered IT.">عیب‌یابی پیشرفته و پشتیبانی کاربران در محیط‌های چندلایه‌ی سازمانی.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="s" id="work">
+  <div class="wrap">
+    <div class="s-head rv">
+      <div class="idx mono"><b>04</b> / <span data-en="Portfolio">نمونه‌کارها</span></div>
+      <h2 data-en="Selected <em>work</em>, 2020 — 2026.">نمونه‌<em>کارها</em>، ۲۰۲۰ — ۲۰۲۶</h2>
+    </div>
+
+    <div class="filters rv" role="tablist">
+      <button class="on" data-f="all" data-en="All">همه</button>
+      <button data-f="django">Django</button>
+      <button data-f="ai" data-en="LLM &amp; AI">LLM و AI</button>
+      <button data-f="soft" data-en="Software">نرم‌افزار</button>
+    </div>
+
+    <div class="works" id="works">
+
+      <!-- 1 dashboard -->
+      <button class="work w4 rv" data-cat="django soft" data-case="c1">
+        <div class="thumb">
+          <svg viewBox="0 0 480 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <rect x="30" y="20" width="420" height="220" class="b"/><rect x="30" y="20" width="420" height="220" class="sl"/>
+            <rect x="30" y="20" width="420" height="18" class="l"/><circle cx="42" cy="29" r="3" class="a"/><circle cx="52" cy="29" r="3" class="m"/><circle cx="62" cy="29" r="3" class="m"/>
+            <text x="240" y="32" text-anchor="middle" class="tx">/dashboard/analytics</text>
+            <rect x="30" y="38" width="78" height="202" class="k"/>
+            <rect x="42" y="52" width="40" height="6" class="a"/>
+            <g class="m" opacity=".55"><rect x="42" y="72" width="50" height="4"/><rect x="42" y="86" width="42" height="4"/><rect x="42" y="100" width="54" height="4"/><rect x="42" y="114" width="38" height="4"/><rect x="42" y="128" width="46" height="4"/></g>
+            <g><rect x="120" y="50" width="100" height="44" class="p"/><rect x="120" y="50" width="100" height="44" class="sl"/><text x="128" y="64" class="tx">USERS</text><text x="128" y="84" class="tk" style="font-size:15px">12,480</text>
+               <rect x="228" y="50" width="100" height="44" class="p"/><rect x="228" y="50" width="100" height="44" class="sl"/><text x="236" y="64" class="tx">QUERIES</text><text x="236" y="84" class="tk" style="font-size:15px">3.2k</text>
+               <rect x="336" y="50" width="102" height="44" class="a"/><text x="344" y="64" class="tx" style="fill:#fff;opacity:.8">SENTIMENT +</text><text x="344" y="84" class="tk" style="font-size:15px;fill:#fff">71%</text></g>
+            <rect x="120" y="102" width="208" height="128" class="p"/><rect x="120" y="102" width="208" height="128" class="sl"/>
+            <g class="sl" stroke-width=".6"><line x1="130" y1="140" x2="318" y2="140"/><line x1="130" y1="170" x2="318" y2="170"/><line x1="130" y1="200" x2="318" y2="200"/></g>
+            <path d="M130 205 L156 188 L182 194 L208 160 L234 170 L260 138 L286 146 L318 118 L318 220 L130 220Z" class="a" opacity=".12"/>
+            <polyline points="130,205 156,188 182,194 208,160 234,170 260,138 286,146 318,118" class="sa" stroke-width="2"/>
+            <circle cx="260" cy="138" r="3.5" class="a"/>
+            <rect x="336" y="102" width="102" height="128" class="p"/><rect x="336" y="102" width="102" height="128" class="sl"/>
+            <g class="k"><rect x="348" y="170" width="12" height="50"/><rect x="366" y="150" width="12" height="70"/><rect x="384" y="186" width="12" height="34"/><rect x="402" y="132" width="12" height="88"/></g><rect x="420" y="160" width="10" height="60" class="a"/>
+          </svg>
+          <span class="view" data-en="View case ↗">مشاهده ↗</span>
+        </div>
+        <div class="w-meta mono"><span>P/01 · Django · Dash</span><span data-en="NAJI R&amp;D · 2026">ناجی · ۲۰۲۶</span></div>
+        <h3 data-en="Interactive Enterprise Dashboard Platform">پلتفرم داشبورد تحلیلی سازمانی</h3>
+      </button>
+
+      <!-- 2 RAG -->
+      <button class="work w2 rv" data-cat="ai django" data-case="c2">
+        <div class="thumb">
+          <svg viewBox="0 0 260 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <text x="20" y="32" class="tx">TOP-K · COSINE</text>
+            <g>
+              <rect x="20" y="42" width="100" height="26" class="b"/><rect x="20" y="42" width="100" height="26" class="sl"/><rect x="26" y="49" width="50" height="3" class="m"/><rect x="26" y="58" width="80" height="4" class="a"/>
+              <rect x="20" y="74" width="100" height="26" class="b"/><rect x="20" y="74" width="100" height="26" class="sl"/><rect x="26" y="81" width="60" height="3" class="m"/><rect x="26" y="90" width="66" height="4" class="a"/>
+              <rect x="20" y="106" width="100" height="26" class="b"/><rect x="20" y="106" width="100" height="26" class="sl"/><rect x="26" y="113" width="44" height="3" class="m"/><rect x="26" y="122" width="48" height="4" class="a" opacity=".6"/>
+              <rect x="20" y="138" width="100" height="26" class="b" opacity=".5"/><rect x="20" y="138" width="100" height="26" class="sl" opacity=".5"/><rect x="26" y="154" width="26" height="4" class="m" opacity=".5"/>
+            </g>
+            <g class="sa" stroke-dasharray="3 3"><path d="M120 55 C140 55 135 90 150 90"/><path d="M120 87 C140 87 135 96 150 96"/><path d="M120 119 C140 119 135 102 150 102"/></g>
+            <rect x="150" y="42" width="92" height="34" class="k"/><rect x="158" y="51" width="70" height="3" class="b" opacity=".6"/><rect x="158" y="60" width="50" height="3" class="b" opacity=".6"/>
+            <rect x="150" y="84" width="92" height="80" class="p"/><rect x="150" y="84" width="92" height="80" class="sl"/>
+            <g class="m"><rect x="158" y="94" width="74" height="3"/><rect x="158" y="103" width="66" height="3"/><rect x="158" y="112" width="76" height="3"/><rect x="158" y="121" width="58" height="3"/></g>
+            <rect x="158" y="134" width="30" height="10" class="a"/><text x="162" y="142" class="tx" style="fill:#fff;font-size:7px">[1][2]</text>
+            <rect x="20" y="190" width="222" height="28" class="b"/><rect x="20" y="190" width="222" height="28" class="sk"/>
+            <text x="30" y="208" class="tx">ask: summarise sentiment…</text><rect x="216" y="194" width="22" height="20" class="a"/>
+          </svg>
+          <span class="view" data-en="View case ↗">مشاهده ↗</span>
+        </div>
+        <div class="w-meta mono"><span>P/02 · LLM · RAG</span><span data-en="2026">۲۰۲۶</span></div>
+        <h3 data-en="LLM-based Sentiment &amp; RAG System">سامانه‌ی تحلیل احساسات و RAG</h3>
+      </button>
+
+      <!-- 3 EMR -->
+      <button class="work w2 rv" data-cat="django soft" data-case="c3">
+        <div class="thumb">
+          <svg viewBox="0 0 260 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <rect x="20" y="24" width="222" height="212" class="b"/><rect x="20" y="24" width="222" height="212" class="sl"/>
+            <rect x="20" y="24" width="222" height="26" class="k"/><text x="30" y="41" class="tx" style="fill:var(--bg)">EMR · RETINA DEPT.</text><circle cx="228" cy="37" r="4" class="a"/>
+            <circle cx="46" cy="76" r="14" class="l"/><circle cx="46" cy="72" r="5" class="m"/><path d="M36 86 a10 8 0 0 1 20 0" class="m"/>
+            <rect x="68" y="66" width="80" height="6" class="k"/><rect x="68" y="78" width="54" height="4" class="m"/>
+            <rect x="186" y="66" width="44" height="14" class="a"/><text x="191" y="76" class="tx" style="fill:#fff;font-size:7px">FOLLOW-UP</text>
+            <line x1="30" y1="102" x2="232" y2="102" class="sl"/>
+            <text x="30" y="118" class="tx">DATE</text><text x="90" y="118" class="tx">EXAM</text><text x="168" y="118" class="tx">OD / OS</text>
+            <g class="sl"><line x1="30" y1="126" x2="232" y2="126"/><line x1="30" y1="148" x2="232" y2="148"/><line x1="30" y1="170" x2="232" y2="170"/><line x1="30" y1="192" x2="232" y2="192"/></g>
+            <g class="m"><rect x="30" y="134" width="40" height="4"/><rect x="90" y="134" width="56" height="4"/><rect x="168" y="134" width="40" height="4"/>
+              <rect x="30" y="156" width="40" height="4"/><rect x="90" y="156" width="44" height="4"/><rect x="168" y="156" width="36" height="4"/>
+              <rect x="30" y="178" width="40" height="4"/><rect x="90" y="178" width="60" height="4"/><rect x="168" y="178" width="42" height="4"/></g>
+            <rect x="90" y="155" width="44" height="6" class="a" opacity=".25"/>
+            <rect x="30" y="206" width="60" height="18" class="k"/><text x="38" y="218" class="tx" style="fill:var(--bg)">+ VISIT</text>
+          </svg>
+          <span class="view" data-en="View case ↗">مشاهده ↗</span>
+        </div>
+        <div class="w-meta mono"><span>P/03 · Django</span><span data-en="Farabi · 2020">فارابی · ۲۰۲۰</span></div>
+        <h3 data-en="Electronic Medical Records (EMR)">سامانه‌ی سوابق پزشکی الکترونیکی (EMR)</h3>
+      </button>
+
+      <!-- 4 OCT -->
+      <button class="work w4 rv" data-cat="ai" data-case="c4">
+        <div class="thumb">
+          <svg viewBox="0 0 480 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <rect x="30" y="24" width="300" height="212" fill="#0b0b0c"/>
+            <path d="M30 92 C90 80 140 112 200 100 S290 86 330 96 L330 108 C290 98 250 116 200 112 S90 94 30 104Z" fill="#e9e6df" opacity=".85"/>
+            <path d="M30 112 C90 102 140 130 200 120 S290 106 330 116 L330 132 C290 122 250 140 200 136 S90 120 30 128Z" fill="#a7a39b" opacity=".7"/>
+            <path d="M30 134 C90 126 140 150 200 142 S290 130 330 138 L330 150 C290 144 250 158 200 154 S90 142 30 146Z" fill="#d6d2ca" opacity=".8"/>
+            <path d="M30 150 C90 144 140 166 200 160 S290 148 330 156 L330 196 C290 190 250 204 200 198 S90 186 30 192Z" fill="#6f6b64" opacity=".55"/>
+            <path d="M30 150 C90 144 140 166 200 160 S290 148 330 156" class="sa" stroke-width="2"/>
+            <path d="M30 192 C90 186 140 204 200 198 S290 190 330 196" class="sa" stroke-width="2" stroke-dasharray="5 4"/>
+            <text x="40" y="44" style="font:9px 'JetBrains Mono',monospace;fill:#bbb">OCT · B-SCAN 07</text>
+            <text x="300" y="184" text-anchor="end" style="font:9px 'JetBrains Mono',monospace;fill:#fff">CHOROID</text>
+            <g class="sl"><line x1="350" y1="40" x2="450" y2="40"/><line x1="350" y1="236" x2="450" y2="236"/></g>
+            <text x="350" y="62" class="tx">PIPELINE</text>
+            <g><rect x="350" y="72" width="100" height="24" class="b"/><rect x="350" y="72" width="100" height="24" class="sl"/><text x="358" y="88" class="tk">denoise</text>
+               <rect x="350" y="104" width="100" height="24" class="b"/><rect x="350" y="104" width="100" height="24" class="sl"/><text x="358" y="120" class="tk">layer edges</text>
+               <rect x="350" y="136" width="100" height="24" class="a"/><text x="358" y="152" class="tk" style="fill:#fff">segment</text>
+               <rect x="350" y="168" width="100" height="24" class="b"/><rect x="350" y="168" width="100" height="24" class="sl"/><text x="358" y="184" class="tk">indicators</text></g>
+            <text x="350" y="222" class="tx">OpenCV · ML</text>
+          </svg>
+          <span class="view" data-en="View case ↗">مشاهده ↗</span>
+        </div>
+        <div class="w-meta mono"><span>P/04 · CV · OpenCV</span><span data-en="Farabi · 2022">فارابی · ۲۰۲۲</span></div>
+        <h3 data-en="OCT Retinal Layers &amp; Choroid Segmentation">تحلیل لایه‌های شبکیه و تشخیص کورویید در OCT</h3>
+      </button>
+
+      <!-- 5 LaTeX -->
+      <button class="work rv" data-cat="soft" data-case="c5">
+        <div class="thumb">
+          <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <rect x="24" y="28" width="352" height="204" class="b"/><rect x="24" y="28" width="352" height="204" class="sl"/>
+            <rect x="24" y="28" width="352" height="18" class="l"/><text x="32" y="40" class="tx">LatexTable.exe</text>
+            <g class="sl"><rect x="36" y="58" width="150" height="120"/>
+              <line x1="36" y1="82" x2="186" y2="82"/><line x1="36" y1="106" x2="186" y2="106"/><line x1="36" y1="130" x2="186" y2="130"/><line x1="36" y1="154" x2="186" y2="154"/>
+              <line x1="86" y1="58" x2="86" y2="178"/><line x1="136" y1="58" x2="136" y2="178"/></g>
+            <rect x="36" y="58" width="150" height="24" class="k"/>
+            <rect x="86" y="106" width="100" height="24" class="a" opacity=".25"/>
+            <rect x="36" y="190" width="70" height="26" class="a"/><text x="46" y="207" class="tk" style="fill:#fff">Compile</text>
+            <rect x="200" y="58" width="164" height="158" class="k"/>
+            <g style="font:8.5px 'JetBrains Mono',monospace;fill:var(--bg)">
+              <text x="208" y="76">\begin{tabular}{|c|c|c|}</text>
+              <text x="208" y="92">\hline</text>
+              <text x="208" y="108" opacity=".7">Day &amp; Course &amp; Room \\</text>
+              <text x="208" y="124">\hline</text>
+              <text x="208" y="140" opacity=".7">Sat &amp; AI &amp; 204 \\</text>
+              <text x="208" y="156" opacity=".7">Mon &amp; ML &amp; 112 \\</text>
+              <text x="208" y="172">\hline</text>
+              <text x="208" y="188">\end{tabular}</text>
+            </g>
+            <rect x="208" y="196" width="6" height="10" class="a"/>
+          </svg>
+          <span class="view" data-en="View case ↗">مشاهده ↗</span>
+        </div>
+        <div class="w-meta mono"><span>P/05 · C# · WinForms</span><span data-en="IUST · 2021">علم و صنعت · ۲۰۲۱</span></div>
+        <h3 data-en="LaTeX Table Generator">نرم‌افزار ویندوزی تولید جدول LaTeX</h3>
+      </button>
+
+      <!-- 6 chatbot -->
+      <button class="work rv" data-cat="ai" data-case="c6">
+        <div class="thumb">
+          <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <g class="sl"><line x1="60" y1="70" x2="120" y2="110"/><line x1="60" y1="70" x2="120" y2="150"/><line x1="60" y1="130" x2="120" y2="110"/><line x1="60" y1="130" x2="120" y2="150"/><line x1="60" y1="190" x2="120" y2="110"/><line x1="60" y1="190" x2="120" y2="150"/><line x1="120" y1="110" x2="170" y2="130"/><line x1="120" y1="150" x2="170" y2="130"/></g>
+            <circle cx="60" cy="70" r="8" class="k"/><circle cx="60" cy="130" r="8" class="k"/><circle cx="60" cy="190" r="8" class="k"/>
+            <circle cx="120" cy="110" r="8" class="m"/><circle cx="120" cy="150" r="8" class="m"/><circle cx="170" cy="130" r="10" class="a"/>
+            <rect x="200" y="30" width="170" height="200" class="b"/><rect x="200" y="30" width="170" height="200" class="sl"/>
+            <text x="212" y="50" class="tx">CRM ASSISTANT</text>
+            <rect x="262" y="62" width="96" height="26" class="k"/><rect x="270" y="71" width="70" height="3" class="b" opacity=".6"/><rect x="270" y="79" width="44" height="3" class="b" opacity=".6"/>
+            <rect x="212" y="98" width="110" height="36" class="l"/><rect x="220" y="107" width="90" height="3" class="m"/><rect x="220" y="115" width="80" height="3" class="m"/><rect x="220" y="123" width="56" height="3" class="m"/>
+            <rect x="282" y="144" width="76" height="20" class="k"/><rect x="290" y="152" width="56" height="3" class="b" opacity=".6"/>
+            <rect x="212" y="174" width="50" height="22" class="l"/><circle cx="226" cy="185" r="3" class="a"/><circle cx="237" cy="185" r="3" class="a" opacity=".6"/><circle cx="248" cy="185" r="3" class="a" opacity=".3"/>
+            <rect x="212" y="204" width="146" height="18" class="sl"/>
+          </svg>
+          <span class="view" data-en="View case ↗">مشاهده ↗</span>
+        </div>
+        <div class="w-meta mono"><span>P/06 · NLP</span><span data-en="IUST · 2020">علم و صنعت · ۲۰۲۰</span></div>
+        <h3 data-en="Intelligent CRM Chatbot">چت‌بات هوشمند CRM</h3>
+      </button>
+    </div>
+
+    <!-- case details (hidden templates) -->
+    <div hidden>
+      <div id="c1">
+        <div class="who mono" data-en="Client: NAJI R&amp;D · 2026 · Django, Dash, AdminLTE">کارفرما: پژوهش و توسعه ناجی · ۲۰۲۶ · Django، Dash، AdminLTE</div>
+        <h3 data-en="Interactive Enterprise Dashboard Platform">پلتفرم داشبورد تحلیلی سازمانی تعاملی</h3>
+        <ul class="dash">
+          <li data-en="Modular analytical dashboard built with Django + Dash.">توسعه‌ی داشبورد تحلیلی ماژولار با Django و Dash.</li>
+          <li data-en="Real-time data interaction and advanced visualisation components.">پیاده‌سازی تعامل بلادرنگ با داده‌ها و مصورسازی پیشرفته.</li>
+          <li data-en="UI/UX customisation with AdminLTE for a polished enterprise experience.">بهبود تجربه‌ی کاربری با سفارشی‌سازی رابط کاربری AdminLTE.</li>
+          <li data-en="Optimised visualisation pipelines for enterprise decision-making.">بهینه‌سازی پایپ‌لاین‌های مصورسازی برای تصمیم‌گیری سازمانی.</li>
+        </ul>
+        <div class="chips"><span>Django</span><span>Dash</span><span>Plotly</span><span>AdminLTE</span><span>Python</span></div>
+      </div>
+      <div id="c2">
+        <div class="who mono" data-en="Client: NAJI R&amp;D · 2026 · BERT, RAG, GPT API">کارفرما: پژوهش و توسعه ناجی · ۲۰۲۶ · BERT، RAG، GPT API</div>
+        <h3 data-en="LLM-based Sentiment &amp; RAG System">سامانه‌ی تحلیل احساسات و RAG مبتنی بر LLM</h3>
+        <ul class="dash">
+          <li data-en="BERT-based sentiment-analysis models.">پیاده‌سازی مدل‌های تحلیل احساسات مبتنی بر BERT.</li>
+          <li data-en="RAG pipeline with embedding models for high-speed semantic search.">طراحی پایپ‌لاین RAG با مدل‌های Embedding برای جست‌وجوی معنایی سریع.</li>
+          <li data-en="GPT-based APIs for domain-specific response generation.">یکپارچه‌سازی APIهای مبتنی بر GPT برای تولید پاسخ تخصصی.</li>
+          <li data-en="Fine-tuned LLM services on custom, domain-specific data.">فاین‌تیون سرویس‌های LLM روی داده‌های سفارشی.</li>
+        </ul>
+        <div class="chips"><span>LLM</span><span>RAG</span><span>Embeddings</span><span>BERT</span><span>GPT API</span></div>
+      </div>
+      <div id="c3">
+        <div class="who mono" data-en="Client: Retina Dept., Farabi Hospital · 2020 · Django">کارفرما: بخش شبکیه بیمارستان فارابی · ۲۰۲۰ · Django</div>
+        <h3 data-en="Electronic Medical Records (EMR) System">سامانه‌ی سوابق پزشکی الکترونیکی (EMR)</h3>
+        <ul class="dash">
+          <li data-en="Web-based EMR for the Retina Department, built on Django.">طراحی و پیاده‌سازی سامانه‌ی تحت وب مدیریت سوابق پزشکی با Django.</li>
+          <li data-en="Secure workflows for patient-record storage and retrieval.">فرآیندهای امن ذخیره‌سازی و بازیابی اطلاعات بیماران.</li>
+          <li data-en="Structured clinical data supporting ophthalmology diagnostics.">ساختاردهی داده‌های کلینیکی برای پشتیبانی از فرآیند تشخیص.</li>
+          <li data-en="Scalable back-end for fast access to patient history and exams.">معماری بک‌اند مقیاس‌پذیر برای دسترسی سریع به تاریخچه‌ی بیماران.</li>
+          <li data-en="Digitised medical documentation and clinical data organisation.">دیجیتالی‌سازی مستندات پزشکی و بهبود مدیریت اطلاعات درمانی.</li>
+        </ul>
+        <div class="chips"><span>Django</span><span>Python</span><span>Healthcare</span></div>
+      </div>
+      <div id="c4">
+        <div class="who mono" data-en="Client: Retina Dept., Farabi Hospital · 2022 · OpenCV, ML">کارفرما: بخش شبکیه بیمارستان فارابی · ۲۰۲۲ · OpenCV، ML</div>
+        <h3 data-en="OCT Retinal Layer Analysis &amp; Choroid Segmentation">تحلیل لایه‌های شبکیه و تشخیص ناحیه‌ی کورویید در OCT</h3>
+        <ul class="dash">
+          <li data-en="Computer-vision algorithm for automated choroid detection in OCT images.">الگوریتم بینایی ماشین برای شناسایی خودکار ناحیه‌ی کورویید.</li>
+          <li data-en="Image preprocessing and feature segmentation with OpenCV.">پیش‌پردازش تصویر و استخراج ویژگی با OpenCV.</li>
+          <li data-en="ML pipeline for retinal-disease indicator analysis.">پایپ‌لاین یادگیری ماشین برای تحلیل شاخص‌های بیماری‌های شبکیه.</li>
+        </ul>
+        <div class="chips"><span>OpenCV</span><span>Segmentation</span><span>Python</span><span>Medical Imaging</span></div>
+      </div>
+      <div id="c5">
+        <div class="who mono" data-en="For: IUST Behshahr · 2021 · C# WinForms">برای: دانشگاه علم و صنعت (بهشهر) · ۲۰۲۱ · C# WinForms</div>
+        <h3 data-en="LaTeX Table Generator">نرم‌افزار ویندوزی تولید جدول LaTeX</h3>
+        <ul class="dash">
+          <li data-en="Windows app that generates complex LaTeX tables through a simple UI.">تولید کدهای پیچیده‌ی جدول LaTeX با یک رابط کاربری ساده.</li>
+          <li data-en="Automatic compilation — no LaTeX installation required.">کامپایل خودکار بدون نیاز به نصب LaTeX.</li>
+          <li data-en="Used by the university to produce faculty teaching timetables.">در دانشگاه برای تولید جدول درسی اساتید استفاده شد.</li>
+        </ul>
+        <div class="chips"><span>C#</span><span>WinForms</span><span>LaTeX</span></div>
+        <a class="link mono ltr" href="https://github.com/mrazimi/LatexTable" target="_blank" rel="noopener">github.com/mrazimi/LatexTable ↗</a>
+      </div>
+      <div id="c6">
+        <div class="who mono" data-en="For: IUST Behshahr · 2020 · NLP, neural networks">برای: دانشگاه علم و صنعت (بهشهر) · ۲۰۲۰ · NLP، شبکه‌ی عصبی</div>
+        <h3 data-en="Intelligent CRM Chatbot">چت‌بات هوشمند CRM</h3>
+        <ul class="dash">
+          <li data-en="Neural-network chatbot answering student queries automatically.">چت‌بات مبتنی بر شبکه‌های عصبی برای پاسخ خودکار به سؤالات دانشجویان.</li>
+          <li data-en="NLP pipeline for contextual understanding and response generation.">پایپ‌لاین NLP برای درک مفهومی و تولید پاسخ.</li>
+        </ul>
+        <div class="chips"><span>NLP</span><span>Neural Networks</span><span>Python</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog class="case" id="caseDlg">
+  <button class="case-close" id="caseClose" aria-label="Close">×</button>
+  <div class="case-thumb" id="caseThumb"></div>
+  <div class="case-body" id="caseBody"></div>
+</dialog>
+
+<!-- SKILLS -->
+<section class="s" id="skills">
+  <div class="wrap">
+    <div class="s-head rv">
+      <div class="idx mono"><b>05</b> / <span data-en="Capabilities">مهارت‌ها</span></div>
+      <h2 data-en="The <em>toolkit</em>.">جعبه‌<em>ابزار</em></h2>
+    </div>
+    <div class="skills rv">
+      <div class="sk-col">
+        <h4 class="mono"><b>A</b> · <span data-en="Django &amp; web">Django و وب</span></h4>
+        <div class="sk"><span data-en="Django — production back-end">Django — بک‌اند Production</span><span class="lvl" data-l="4"></span></div>
+        <div class="sk"><span data-en="Dash — analytical dashboards">Dash — داشبورد تحلیلی</span><span class="lvl" data-l="4"></span></div>
+        <div class="sk"><span data-en="Data pipelines &amp; real-time viz">پایپ‌لاین داده و مصورسازی</span><span class="lvl" data-l="4"></span></div>
+        <div class="sk"><span>AdminLTE · UI/UX</span><span class="lvl" data-l="4"></span></div>
+        <div class="sk"><span>HTML · CSS · JS</span><span class="lvl" data-l="3"></span></div>
+      </div>
+      <div class="sk-col">
+        <h4 class="mono"><b>B</b> · <span data-en="LLM &amp; AI">LLM و هوش مصنوعی</span></h4>
+        <div class="sk"><span data-en="Large Language Models">مدل‌های زبانی بزرگ</span><span class="lvl" data-l="4"></span></div>
+        <div class="sk"><span>RAG · Embeddings</span><span class="lvl" data-l="4"></span></div>
+        <div class="sk"><span data-en="Fine-tuning &amp; prompting">Fine-tuning و Prompt</span><span class="lvl" data-l="3"></span></div>
+        <div class="sk"><span data-en="Sentiment analysis (BERT)">تحلیل احساسات (BERT)</span><span class="lvl" data-l="4"></span></div>
+        <div class="sk"><span data-en="Computer vision">بینایی ماشین</span><span class="lvl" data-l="4"></span></div>
+      </div>
+      <div class="sk-col">
+        <h4 class="mono"><b>C</b> · <span data-en="Software engineering">مهندسی نرم‌افزار</span></h4>
+        <div class="sk"><span data-en="Python (advanced)">Python (پیشرفته)</span><span class="lvl" data-l="4"></span></div>
+        <div class="sk"><span data-en="Back-end architecture">معماری بک‌اند</span><span class="lvl" data-l="4"></span></div>
+        <div class="sk"><span>C# · WinForms</span><span class="lvl" data-l="3"></span></div>
+        <div class="sk"><span>Git</span><span class="lvl" data-l="4"></span></div>
+        <div class="sk"><span data-en="Data analysis">تحلیل داده</span><span class="lvl" data-l="4"></span></div>
+      </div>
+      <div class="sk-col">
+        <h4 class="mono"><b>D</b> · <span data-en="Systems &amp; support">سیستم و پشتیبانی</span></h4>
+        <div class="sk"><span data-en="Network infrastructure">زیرساخت شبکه</span><span class="lvl" data-l="4"></span></div>
+        <div class="sk"><span data-en="Troubleshooting">عیب‌یابی سیستم</span><span class="lvl" data-l="4"></span></div>
+        <div class="sk"><span data-en="HW / SW optimisation">بهینه‌سازی سخت/نرم‌افزار</span><span class="lvl" data-l="4"></span></div>
+        <div class="sk"><span data-en="User &amp; IT support">پشتیبانی کاربران و IT</span><span class="lvl" data-l="4"></span></div>
+        <div class="sk"><span data-en="Windows environments">محیط‌های Windows</span><span class="lvl" data-l="4"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="s" id="education">
+  <div class="wrap">
+    <div class="s-head rv">
+      <div class="idx mono"><b>06</b> / <span data-en="Education &amp; research">تحصیلات و پژوهش</span></div>
+      <h2 data-en="Foundations in <em>computational intelligence</em>.">پایه در <em>هوش محاسباتی</em></h2>
+    </div>
+    <div class="edu">
+      <div class="edu-card rv">
+        <div class="mono" style="color:var(--muted)" data-en="Oct 2017 — Sep 2021">اکتبر ۲۰۱۷ — سپتامبر ۲۰۲۱</div>
+        <h3 style="margin-top:10px" data-en="B.Sc. Computer Engineering — Software">کارشناسی مهندسی کامپیوتر — نرم‌افزار</h3>
+        <p class="sub" data-en="Iran University of Science and Technology (Behshahr), Mazandaran">دانشگاه علم و صنعت ایران (بهشهر)، مازندران</p>
+        <dl class="kv">
+          <dt class="mono" data-en="Coursework">دروس مرتبط</dt><dd data-en="Artificial Intelligence · Computational Intelligence · Machine Learning · Computer Vision">هوش مصنوعی · هوش محاسباتی · یادگیری ماشین · بینایی ماشین</dd>
+          <dt class="mono" data-en="Projects">پروژه‌ها</dt><dd data-en="Applied AI in healthcare imaging and NLP">هوش مصنوعی کاربردی در تصویربرداری پزشکی و NLP</dd>
+        </dl>
+      </div>
+      <div class="edu-card rv">
+        <div class="mono" style="color:var(--muted)" data-en="Research interests">علایق پژوهشی</div>
+        <ul class="dash" style="margin:16px 0 36px">
+          <li data-en="LLM fine-tuning strategies">راهبردهای فاین‌تیون مدل‌های زبانی بزرگ</li>
+          <li data-en="Embedding-based semantic retrieval">بازیابی معنایی مبتنی بر Embedding</li>
+          <li data-en="Computer vision in medical imaging (OCT)">بینایی ماشین در تصویربرداری پزشکی (OCT)</li>
+          <li data-en="Applied computational intelligence">هوش محاسباتی کاربردی</li>
+        </ul>
+        <div class="mono" style="color:var(--muted)" data-en="Languages">زبان‌ها</div>
+        <div class="lang-row"><span data-en="Persian">فارسی</span><span class="mono" data-en="Native">زبان مادری</span></div>
+        <div class="lang-row"><span data-en="English">انگلیسی</span><span class="mono" data-en="Intermediate">متوسط</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="s-head rv" style="margin-bottom:28px">
+      <div class="idx mono"><b>07</b> / <span data-en="Contact">تماس</span></div>
+      <h2 data-en="Let's build something <em>intelligent</em>.">بیایید چیزی <em>هوشمند</em> بسازیم.</h2>
+    </div>
+    <a class="big ltr rv" href="mailto:azimimohsen06@gmail.com">azimimohsen06@gmail.com <span class="arr">↗</span></a>
+    <div class="c-grid rv">
+      <a href="https://www.linkedin.com/in/mohsen-azimi-b9720a202" target="_blank" rel="noopener"><small class="mono">LinkedIn</small><strong class="ltr">mohsen-azimi ↗</strong></a>
+      <a href="https://github.com/mohsenazimi98" target="_blank" rel="noopener"><small class="mono">GitHub</small><strong class="ltr">mohsenazimi98 ↗</strong></a>
+      <div><small class="mono" data-en="Details">مشخصات</small><strong data-en="b. 1998 · Married · Service completed">متولد ۱۳۷۷ · متأهل · پایان خدمت</strong></div>
+    </div>
+    <div class="dl rv">
+      <button class="btn solid" id="printBtn" data-en="⎙ Print as CV">⎙ چاپ به‌صورت رزومه</button>
+    </div>
+    <footer class="mono">
+      <span>© <span id="yr"></span> <span data-en="Mohsen Azimi">محسن عظیمی</span></span>
+      <span data-en="Built with care in Tehran">طراحی‌شده در تهران</span>
+      <a href="#top" data-en="Back to top ↑">بازگشت به بالا ↑</a>
+    </footer>
+  </div>
+</section>
+
+<script>
+(() => {
+  const root = document.documentElement;
+
+  /* ---------- language ---------- */
+  const T = [...document.querySelectorAll('[data-en]')];
+  T.forEach(e => e.dataset.fa = e.innerHTML);
+  const WORDS = {
+    fa: ['بک‌اند Django', 'داشبوردهای تحلیلی', 'مدل‌های زبانی بزرگ', 'سیستم‌های RAG', 'مهندسی نرم‌افزار'],
+    en: ['Django back-ends', 'analytical dashboards', 'large language models', 'RAG systems', 'software engineering']
+  };
+  const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  let lang = 'fa';
+  const langBtn = document.getElementById('langBtn');
+  function setLang(l){
+    lang = l; root.lang = l; root.dir = l === 'fa' ? 'rtl' : 'ltr';
+    T.forEach(e => e.innerHTML = e.dataset[l]);
+    document.title = l === 'fa' ? 'محسن عظیمی' : 'Mohsen Azimi';
+    langBtn.textContent = l === 'fa' ? 'EN' : 'فا';
+    document.querySelectorAll('[data-n].done').forEach(c => c.textContent = l === 'fa' ? fa(c.dataset.n) : c.dataset.n);
+    document.getElementById('yr').textContent = l === 'fa' ? fa(new Date().getFullYear()) : new Date().getFullYear();
+    wi = 0; ci = 0; del = false;
+    try { localStorage.setItem('ma-lang', l); } catch(e){}
+  }
+  langBtn.onclick = () => setLang(lang === 'fa' ? 'en' : 'fa');
+
+  /* ---------- theme ---------- */
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  try { const t = localStorage.getItem('ma-theme'); if (t) root.dataset.theme = t; } catch(e){}
+  document.getElementById('themeBtn').onclick = () => {
+    root.dataset.theme = isDark() ? 'light' : 'dark';
+    try { localStorage.setItem('ma-theme', root.dataset.theme); } catch(e){}
+    readColors();
+  };
+
+  /* ---------- typing ---------- */
+  const tEl = document.getElementById('typed');
+  let wi = 0, ci = 0, del = false;
+  (function tick(){
+    const w = WORDS[lang][wi % WORDS[lang].length];
+    tEl.textContent = w.slice(0, ci);
+    if (!del && ci < w.length) ci++;
+    else if (del && ci > 0) ci--;
+    else { del = !del; if (!del) wi++; return setTimeout(tick, del ? 1600 : 250); }
+    setTimeout(tick, del ? 35 : 75);
+  })();
+
+  /* ---------- top bar + active nav ---------- */
+  const bar = document.getElementById('bar');
+  const links = [...document.querySelectorAll('#nav a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  addEventListener('scroll', () => {
+    bar.classList.toggle('scrolled', scrollY > 20);
+    let cur = -1;
+    secs.forEach((s, i) => { if (s && scrollY >= s.offsetTop - 160) cur = i; });
+    links.forEach((l, i) => l.classList.toggle('on', i === cur));
+  }, { passive: true });
+
+  /* ---------- skill levels ---------- */
+  document.querySelectorAll('.lvl').forEach(l => {
+    l.innerHTML = Array.from({ length: 5 }, (_, i) => `<i class="${i < +l.dataset.l ? 'f' : ''}"></i>`).join('');
+    l.setAttribute('aria-label', l.dataset.l + '/5');
+  });
+
+  /* ---------- portfolio filter ---------- */
+  const fbtns = document.querySelectorAll('.filters button');
+  fbtns.forEach(b => b.onclick = () => {
+    fbtns.forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('.work').forEach(w => w.classList.toggle('hide', b.dataset.f !== 'all' && !w.dataset.cat.split(' ').includes(b.dataset.f)));
+  });
+
+  /* ---------- case dialog ---------- */
+  const dlg = document.getElementById('caseDlg');
+  document.querySelectorAll('.work').forEach(w => w.onclick = () => {
+    document.getElementById('caseThumb').innerHTML = w.querySelector('svg').outerHTML;
+    document.getElementById('caseBody').innerHTML = document.getElementById(w.dataset.case).innerHTML;
+    dlg.showModal();
+  });
+  document.getElementById('caseClose').onclick = () => dlg.close();
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+  /* ---------- reveal + counters ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll('[data-n]').forEach(c => {
+      const end = +c.dataset.n, t0 = performance.now();
+      const step = t => {
+        const p = Math.min(1, (t - t0) / 1200), v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+        c.textContent = lang === 'fa' ? fa(v) : v;
+        p < 1 ? requestAnimationFrame(step) : c.classList.add('done');
+      };
+      requestAnimationFrame(step);
+    });
+    io.unobserve(e.target);
+  }), { threshold: .1 });
+  document.querySelectorAll('.rv').forEach(r => io.observe(r));
+
+  document.getElementById('printBtn').onclick = () => {
+    document.querySelectorAll('.rv').forEach(r => r.classList.add('in'));
+    print();
+  };
+
+  /* ---------- hero: embedding field (semantic-search metaphor) ---------- */
+  const cv = document.getElementById('field'), ctx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W, H, pts = [], ink = '#111214', acc = '#c2412d', mouse = { x: -9999, y: -9999 };
+  function readColors(){
+    const cs = getComputedStyle(root);
+    ink = cs.getPropertyValue('--ink').trim(); acc = cs.getPropertyValue('--accent').trim();
+  }
+  function hexA(hex, a){
+    const n = parseInt(hex.replace('#',''), 16);
+    return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`;
+  }
+  function size(){
+    const r = devicePixelRatio || 1;
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0);
+    const n = Math.min(140, Math.round(W * H / 11000));
+    pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, r: Math.random() * 1.4 + .6 }));
+  }
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+    const R = 130, Q = 170;
+    for (const p of pts){
+      if (!reduce){ p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; }
+      p.q = Math.hypot(p.x - mouse.x, p.y - mouse.y) < Q;
+    }
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++){
+      const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < R){
+        ctx.strokeStyle = (a.q && b.q) ? hexA(acc, .55 * (1 - d / R)) : hexA(ink, .1 * (1 - d / R));
+        ctx.lineWidth = (a.q && b.q) ? 1 : .6;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+    }
+    for (const p of pts){
+      ctx.fillStyle = p.q ? acc : hexA(ink, .35);
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.q ? p.r + 1 : p.r, 0, 7); ctx.fill();
+      if (p.q){ ctx.strokeStyle = hexA(acc, .5); ctx.beginPath(); ctx.moveTo(mouse.x, mouse.y); ctx.lineTo(p.x, p.y); ctx.stroke(); }
+    }
+    if (mouse.x > 0){
+      ctx.strokeStyle = acc; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(mouse.x, mouse.y, 5, 0, 7); ctx.stroke();
+      ctx.font = '10px "JetBrains Mono", monospace'; ctx.fillStyle = acc;
+      ctx.fillText('query → top-k = ' + pts.filter(p => p.q).length, mouse.x + 12, mouse.y - 10);
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  const hero = cv.parentElement;
+  hero.addEventListener('pointermove', e => { const b = cv.getBoundingClientRect(); mouse.x = e.clientX - b.left; mouse.y = e.clientY - b.top; if (reduce) draw(); });
+  hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; if (reduce) draw(); });
+  addEventListener('resize', () => { size(); if (reduce) draw(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readColors);
+
+  readColors(); size(); draw();
+
+  let saved = 'fa';
+  try { saved = localStorage.getItem('ma-lang') || 'fa'; } catch(e){}
+  setLang(saved);
+})();
+</script>
+</body>
+</html>
